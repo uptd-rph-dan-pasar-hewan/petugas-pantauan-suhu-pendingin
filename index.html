@@ -301,12 +301,31 @@
                                 <i class="fa-solid fa-temperature-half text-base"></i>
                             </div>
                             <div>
-                                <h2 class="text-sm sm:text-base font-bold text-slate-800">Formulir Input Suhu Pendingin</h2>
+                                <h2 id="form-judul-utama" class="text-sm sm:text-base font-bold text-slate-800">Formulir Input Suhu Pendingin</h2>
                                 <p id="form-subtitle-unit" class="text-[11px] text-slate-500">Pilih petugas, unit, jenis pendingin, suhu, dan foto bukti</p>
                             </div>
                         </div>
 
                         <form id="form-petugas-suhu" onsubmit="simpanInputPetugas(event)" class="p-4 sm:p-6 space-y-4 text-xs">
+                            <!-- Banner Mode Edit (Muncul Saat Klik Edit di Riwayat) -->
+                            <div id="banner-edit-mode" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-start gap-2.5 min-w-0 flex-1">
+                                    <div class="w-8 h-8 rounded-lg bg-amber-200/80 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="font-bold text-xs sm:text-sm text-amber-950">Mode Edit Laporan Suhu</p>
+                                        <p id="edit-info-waktu" class="text-[11px] text-amber-800 mt-0.5">
+                                            Jam pengiriman laporan asli tetap dipertahankan.
+                                        </p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="batalEditRiwayat()"
+                                    class="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold transition-colors cursor-pointer shrink-0">
+                                    <i class="fa-solid fa-xmark mr-1"></i>Batal Edit
+                                </button>
+                            </div>
+
                             <!-- Pesan Error / Sukses -->
                             <div id="alert-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-xl flex items-start gap-2.5 font-medium">
                                 <i class="fa-solid fa-circle-exclamation text-rose-500 text-base shrink-0 mt-0.5"></i>
@@ -316,7 +335,7 @@
                             <div id="alert-success" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl flex items-start gap-2.5 font-medium">
                                 <i class="fa-solid fa-circle-check text-emerald-600 text-base shrink-0 mt-0.5"></i>
                                 <div class="flex-1">
-                                    <p class="font-bold">Laporan Suhu Berhasil Dikirim!</p>
+                                    <p id="alert-success-title" class="font-bold">Laporan Suhu Berhasil Dikirim!</p>
                                     <p id="alert-success-text" class="text-[11px] text-emerald-700 mt-0.5">Data suhu dan foto bukti telah tersimpan.</p>
                                     <div class="flex flex-wrap items-center gap-3 mt-2">
                                         <button type="button" onclick="pilihMenu('riwayat')"
@@ -449,7 +468,7 @@
                                     class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500"></textarea>
                             </div>
 
-                            <!-- Tombol Kirim -->
+                            <!-- Tombol Kirim / Simpan Perubahan -->
                             <button type="submit" id="btn-kirim-suhu"
                                 class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm py-3.5 rounded-xl shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
                                 <i class="fa-solid fa-paper-plane"></i>
@@ -532,17 +551,18 @@
                             <table class="w-full table-fixed text-left border-collapse">
                                 <thead>
                                     <tr class="bg-sky-800 text-white text-[9px] sm:text-[11px] font-bold uppercase tracking-tight sm:tracking-wider">
-                                        <th class="border border-slate-400 w-[8%] px-1 sm:px-3 py-2 sm:py-3 text-center">No</th>
-                                        <th class="border border-slate-400 w-[20%] px-1 sm:px-3.5 py-2 sm:py-3 leading-tight">Tanggal &amp; Waktu</th>
-                                        <th class="border border-slate-400 w-[19%] px-1.5 sm:px-3.5 py-2 sm:py-3 leading-tight">Nama Petugas</th>
-                                        <th class="border border-slate-400 w-[27%] px-1.5 sm:px-4 py-2 sm:py-3 leading-tight">Unit &amp; Jenis Pendingin</th>
-                                        <th class="border border-slate-400 w-[13%] px-1 sm:px-3 py-2 sm:py-3 text-center">Suhu</th>
-                                        <th class="border border-slate-400 w-[13%] px-1 sm:px-3 py-2 sm:py-3 text-center">Foto</th>
+                                        <th class="border border-slate-400 w-[7%] px-1 sm:px-2.5 py-2 sm:py-3 text-center">No</th>
+                                        <th class="border border-slate-400 w-[18%] px-1 sm:px-3 py-2 sm:py-3 leading-tight">Tanggal &amp; Waktu</th>
+                                        <th class="border border-slate-400 w-[17%] px-1.5 sm:px-3 py-2 sm:py-3 leading-tight">Nama Petugas</th>
+                                        <th class="border border-slate-400 w-[24%] px-1.5 sm:px-3.5 py-2 sm:py-3 leading-tight">Unit &amp; Jenis Pendingin</th>
+                                        <th class="border border-slate-400 w-[11%] px-1 sm:px-2.5 py-2 sm:py-3 text-center">Suhu</th>
+                                        <th class="border border-slate-400 w-[11%] px-1 sm:px-2.5 py-2 sm:py-3 text-center">Foto</th>
+                                        <th class="border border-slate-400 w-[12%] px-1 sm:px-2.5 py-2 sm:py-3 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody id="tbody-riwayat" class="text-[10px] sm:text-xs">
                                     <tr>
-                                        <td colspan="6" class="border border-slate-300 text-center py-8 text-slate-400">Memuat riwayat input suhu...</td>
+                                        <td colspan="7" class="border border-slate-300 text-center py-8 text-slate-400">Memuat riwayat input suhu...</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -574,10 +594,10 @@
                 </div>
 
                 <div>
-                    <span class="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">
+                    <span id="notif-terkirim-badge" class="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">
                         Sukses Tersimpan
                     </span>
-                    <h3 class="text-lg font-black text-slate-900 mt-2">Data Suhu Terkirim!</h3>
+                    <h3 id="notif-terkirim-judul" class="text-lg font-black text-slate-900 mt-2">Data Suhu Terkirim!</h3>
                     <p id="notif-terkirim-detail" class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
                         Laporan suhu dan foto bukti berhasil disimpan ke sistem.
                     </p>
@@ -669,6 +689,10 @@
         let sedangKompresFoto = false;
         let notifTimer = null;
 
+        // State Mode Edit Riwayat
+        let editingLogId = null;
+        let editingLogOriginal = null;
+
         // ==================== SIDEBAR BUKA & TUTUP ====================
         let lastIsDesktop = window.innerWidth >= 1024;
         let sidebarTerbuka = lastIsDesktop;
@@ -749,9 +773,11 @@
         }
 
         // ==================== NOTIFIKASI ANIMASI DATA TERKIRIM ====================
-        function tampilkanNotifTerkirim(detailText) {
+        function tampilkanNotifTerkirim(detailText, isEditMode = false) {
             const modal = document.getElementById("modal-notif-terkirim");
             const card = document.getElementById("card-notif-terkirim");
+            const badgeEl = document.getElementById("notif-terkirim-badge");
+            const judulEl = document.getElementById("notif-terkirim-judul");
             const detailEl = document.getElementById("notif-terkirim-detail");
             const circle = document.getElementById("svg-notif-circle");
             const check = document.getElementById("svg-notif-check");
@@ -759,6 +785,8 @@
             if (!modal || !card) return;
 
             clearTimeout(notifTimer);
+            if (badgeEl) badgeEl.innerText = isEditMode ? "Perubahan Disimpan" : "Sukses Tersimpan";
+            if (judulEl) judulEl.innerText = isEditMode ? "Data Suhu Diperbarui!" : "Data Suhu Terkirim!";
             if (detailEl) detailEl.innerText = detailText || "Laporan suhu dan foto bukti telah tersimpan.";
 
             card.classList.remove("anim-notif-in", "anim-notif-out");
@@ -1008,10 +1036,10 @@
             document.body.classList.remove("overflow-hidden");
 
             document.getElementById("sidebar-unit-aktif").innerText = unitLoginAktif;
-            document.getElementById("form-subtitle-unit").innerText = `Input suhu pendingin khusus unit ${unitLoginAktif}`;
-
             document.getElementById("alert-error").classList.add("hidden");
             document.getElementById("alert-success").classList.add("hidden");
+
+            resetModeEditState();
             document.getElementById("form-petugas-suhu").reset();
             hapusPilihanFoto();
 
@@ -1022,6 +1050,7 @@
 
         function logoutUnit() {
             unitLoginAktif = "";
+            resetModeEditState();
             try {
                 sessionStorage.removeItem(SESSION_KEY_UNIT);
             } catch (e) {}
@@ -1136,7 +1165,7 @@
                 if (val) {
                     dataPetugas = Object.entries(val).map(([k, v]) => ({ ...v, id: v.id || k }));
                     simpanLokal();
-                    if (unitLoginAktif) isiSemuaDropdownTerdaftar();
+                    if (unitLoginAktif && !editingLogId) isiSemuaDropdownTerdaftar();
                 }
             }, () => updateBadgeKoneksi(false));
 
@@ -1148,7 +1177,7 @@
                     simpanLokal();
                     renderLoginUnits();
                     if (unitLoginAktif) {
-                        isiSemuaDropdownTerdaftar();
+                        if (!editingLogId) isiSemuaDropdownTerdaftar();
                         if (menuAktif === "diagram-grafik") renderDiagramGrafik();
                         if (menuAktif === "riwayat") renderTabelRiwayat();
                     }
@@ -1169,7 +1198,6 @@
                     }
                     simpanLokal();
                     if (unitLoginAktif) {
-                        // Render hanya pada menu yang sedang dibuka agar main thread tidak lag
                         if (menuAktif === "diagram-grafik") renderDiagramGrafik();
                         if (menuAktif === "riwayat") renderTabelRiwayat();
                     }
@@ -1234,6 +1262,143 @@
             }
         }
 
+        // ==================== MODE EDIT LAPORAN DARI RIWAYAT ====================
+        function resetModeEditState() {
+            editingLogId = null;
+            editingLogOriginal = null;
+
+            const banner = document.getElementById("banner-edit-mode");
+            const judul = document.getElementById("form-judul-utama");
+            const sub = document.getElementById("form-subtitle-unit");
+            const btn = document.getElementById("btn-kirim-suhu");
+
+            if (banner) banner.classList.add("hidden");
+            if (judul) judul.innerText = "Formulir Input Suhu Pendingin";
+            if (sub) sub.innerText = unitLoginAktif
+                ? `Input suhu pendingin khusus unit ${unitLoginAktif}`
+                : "Pilih petugas, unit, jenis pendingin, suhu, dan foto bukti";
+
+            if (btn) {
+                btn.classList.remove("bg-amber-600", "hover:bg-amber-700", "shadow-amber-600/25");
+                btn.classList.add("bg-emerald-600", "hover:bg-emerald-700", "shadow-emerald-600/25");
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>SIMPAN &amp; KIRIM DATA SUHU</span>`;
+            }
+        }
+
+        function batalEditRiwayat() {
+            resetModeEditState();
+            document.getElementById("alert-error").classList.add("hidden");
+            document.getElementById("alert-success").classList.add("hidden");
+            document.getElementById("form-petugas-suhu").reset();
+            hapusPilihanFoto();
+            isiSemuaDropdownTerdaftar();
+        }
+
+        function editRiwayat(logId) {
+            const item = dataLogs.find(l => l.id === logId);
+            if (!item) {
+                alert("Data riwayat tidak ditemukan.");
+                return;
+            }
+
+            editingLogId = item.id;
+            editingLogOriginal = { ...item };
+
+            document.getElementById("alert-error").classList.add("hidden");
+            document.getElementById("alert-success").classList.add("hidden");
+
+            // Langsung menuju halaman input petugas
+            pilihMenu("input-suhu");
+            isiSemuaDropdownTerdaftar();
+
+            // 1. Pilih Nama Petugas
+            const selPetugas = document.getElementById("inp-nama-petugas");
+            let ptgValue = "";
+            if (item.petugas_id && Array.from(selPetugas.options).some(o => o.value === item.petugas_id)) {
+                ptgValue = item.petugas_id;
+            } else if (item.petugas) {
+                const namaLower = String(item.petugas).trim().toLowerCase();
+                const matchOpt = Array.from(selPetugas.options).find(o => o.text.trim().toLowerCase() === namaLower);
+                if (matchOpt) {
+                    ptgValue = matchOpt.value;
+                } else {
+                    const fallbackId = item.petugas_id || ("ptg_legacy_" + Date.now());
+                    const opt = document.createElement("option");
+                    opt.value = fallbackId;
+                    opt.text = item.petugas;
+                    selPetugas.appendChild(opt);
+                    ptgValue = fallbackId;
+                }
+            }
+            selPetugas.value = ptgValue;
+
+            // 2. Pilih Unit
+            const selUnit = document.getElementById("inp-unit-petugas");
+            const logUnitName = getLogUnitName(item);
+            if (logUnitName) {
+                const matchUnit = Array.from(selUnit.options).find(o => o.value.toLowerCase() === logUnitName.toLowerCase());
+                if (matchUnit) {
+                    selUnit.value = matchUnit.value;
+                }
+            }
+
+            // 3. Pilih Jenis Pendingin
+            const selRuangan = document.getElementById("inp-jenis-ruangan");
+            let ruanganValue = "";
+            if (item.unit_id && Array.from(selRuangan.options).some(o => o.value === item.unit_id)) {
+                ruanganValue = item.unit_id;
+            } else {
+                const jenisLower = getLogJenisName(item).toLowerCase();
+                const matchRuang = Array.from(selRuangan.options).find(o => o.text.trim().toLowerCase() === jenisLower);
+                if (matchRuang) {
+                    ruanganValue = matchRuang.value;
+                } else if (item.unit_id || jenisLower) {
+                    const opt = document.createElement("option");
+                    opt.value = item.unit_id || ("unit_legacy_" + Date.now());
+                    opt.text = getLogJenisName(item) || "Pendingin";
+                    selRuangan.appendChild(opt);
+                    ruanganValue = opt.value;
+                }
+            }
+            selRuangan.value = ruanganValue;
+
+            // 4. Isi Suhu & Catatan
+            document.getElementById("inp-suhu").value = (item.suhu !== null && item.suhu !== undefined && item.suhu !== "") ? item.suhu : "";
+            document.getElementById("inp-catatan").value = item.catatan || "";
+
+            // 5. Isi Preview Foto Jika Ada
+            if (item.foto) {
+                fotoTerpilihDataUrl = item.foto;
+                fotoTerpilihNama = item.foto_nama || "Foto_Bukti.jpg";
+                document.getElementById("wrap-preview-foto").classList.remove("hidden");
+                document.getElementById("img-preview-foto").src = fotoTerpilihDataUrl;
+                document.getElementById("nama-file-foto").innerText = fotoTerpilihNama;
+                document.getElementById("ukuran-file-foto").innerText = "Foto tersimpan (klik Kamera HP / Pilih File jika ingin mengganti)";
+            } else {
+                hapusPilihanFoto();
+            }
+
+            // 6. Tampilkan Banner & Ubah Tampilan Tombol ke Mode Edit
+            const banner = document.getElementById("banner-edit-mode");
+            const infoWaktu = document.getElementById("edit-info-waktu");
+            const judul = document.getElementById("form-judul-utama");
+            const sub = document.getElementById("form-subtitle-unit");
+            const btn = document.getElementById("btn-kirim-suhu");
+
+            if (infoWaktu) {
+                infoWaktu.innerHTML = `Waktu Kirim Asli: <b>${formatWaktuIndo(item.waktu)}</b> (jam pengiriman tidak akan berubah)`;
+            }
+            if (banner) banner.classList.remove("hidden");
+            if (judul) judul.innerText = "Edit Data Input Suhu Pendingin";
+            if (sub) sub.innerText = `Mengedit laporan unit ${unitLoginAktif} • Jam pengiriman laporan tetap dipertahankan`;
+
+            if (btn) {
+                btn.classList.remove("bg-emerald-600", "hover:bg-emerald-700", "shadow-emerald-600/25");
+                btn.classList.add("bg-amber-600", "hover:bg-amber-700", "shadow-amber-600/25");
+                btn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>SIMPAN PERUBAHAN DATA</span>`;
+            }
+        }
+
         // ==================== UPLOAD & KOMPRESI FOTO CEPAT TANPA LAG ====================
         function hitungDimensiTarget(srcW, srcH, maxDim) {
             let w = srcW;
@@ -1251,7 +1416,6 @@
         }
 
         async function muatGambarTerResize(file, maxDim) {
-            // Prioritas 1: createImageBitmap dengan resize bawaan browser (paling cepat & hemat RAM di Android/Chrome)
             if (typeof createImageBitmap === "function") {
                 try {
                     const infoBitmap = await createImageBitmap(file);
@@ -1274,7 +1438,6 @@
                 }
             }
 
-            // Fallback: URL.createObjectURL (tetap jauh lebih hemat RAM dibanding FileReader.readAsDataURL)
             const objectUrl = URL.createObjectURL(file);
             try {
                 const img = await new Promise((resolve, reject) => {
@@ -1342,7 +1505,6 @@
 
             let loaded = null;
             try {
-                // Beri kesempatan 1 frame agar UI spinner tampil sebelum draw canvas
                 await new Promise(r => requestAnimationFrame(r));
 
                 loaded = await muatGambarTerResize(file, MAX_FOTO_DIM);
@@ -1358,7 +1520,6 @@
                 loaded.cleanup();
                 loaded = null;
 
-                // Selalu konversi ke JPEG agar PNG besar tidak membengkak menjadi 1-2 MB
                 let quality = 0.72;
                 let dataUrl = canvas.toDataURL("image/jpeg", quality);
                 while (dataUrl.length > TARGET_BASE64_LEN && quality > 0.45) {
@@ -1366,7 +1527,6 @@
                     dataUrl = canvas.toDataURL("image/jpeg", quality);
                 }
 
-                // Bebaskan buffer canvas segera
                 canvas.width = 0;
                 canvas.height = 0;
 
@@ -1406,7 +1566,7 @@
             document.getElementById("img-preview-foto").src = "";
         }
 
-        // ==================== SIMPAN DATA INPUT SUHU PETUGAS ====================
+        // ==================== SIMPAN DATA INPUT / EDIT SUHU PETUGAS ====================
         async function simpanInputPetugas(event) {
             event.preventDefault();
 
@@ -1418,20 +1578,39 @@
             const errBox = document.getElementById("alert-error");
             const errText = document.getElementById("alert-error-text");
             const okBox = document.getElementById("alert-success");
+            const okTitle = document.getElementById("alert-success-title");
             const okText = document.getElementById("alert-success-text");
             const btn = document.getElementById("btn-kirim-suhu");
 
             errBox.classList.add("hidden");
             okBox.classList.add("hidden");
 
-            const ptgId = document.getElementById("inp-nama-petugas").value;
+            const isEditMode = Boolean(editingLogId && editingLogOriginal);
+
+            const selPetugas = document.getElementById("inp-nama-petugas");
+            const selRuangan = document.getElementById("inp-jenis-ruangan");
+            const ptgId = selPetugas.value;
             const unitDipilih = document.getElementById("inp-unit-petugas").value;
-            const unitId = document.getElementById("inp-jenis-ruangan").value;
+            const unitId = selRuangan.value;
             const suhuStr = document.getElementById("inp-suhu").value;
             const catatanUser = document.getElementById("inp-catatan").value.trim();
 
-            const ptg = dataPetugas.find(p => p.id === ptgId);
-            const unit = dataUnits.find(u => u.id === unitId);
+            let ptg = dataPetugas.find(p => p.id === ptgId);
+            if (!ptg && ptgId && selPetugas.selectedIndex >= 0) {
+                ptg = { id: ptgId, nama: selPetugas.options[selPetugas.selectedIndex].text };
+            }
+
+            let unit = dataUnits.find(u => u.id === unitId);
+            if (!unit && unitId && selRuangan.selectedIndex >= 0) {
+                unit = {
+                    id: unitId,
+                    nama: unitDipilih,
+                    jenis: selRuangan.options[selRuangan.selectedIndex].text,
+                    lokasi: editingLogOriginal ? editingLogOriginal.lokasi : "",
+                    suhu_min: editingLogOriginal ? editingLogOriginal.suhu_min : null,
+                    suhu_max: editingLogOriginal ? editingLogOriginal.suhu_max : null
+                };
+            }
 
             if (!ptg || !unitDipilih || !unit || suhuStr === "") {
                 errText.innerText = "Mohon lengkapi Nama Petugas, Unit, Jenis Pendingin, dan Suhu Terukur.";
@@ -1446,7 +1625,8 @@
                 return;
             }
 
-            if (!fotoTerpilihDataUrl) {
+            // Validasi foto: wajib pada input baru, atau wajib jika saat edit foto lama sengaja dihapus
+            if (!fotoTerpilihDataUrl && (!isEditMode || Boolean(editingLogOriginal.foto))) {
                 errText.innerText = "Mohon ambil foto lewat Kamera HP atau pilih file foto bukti.";
                 errBox.classList.remove("hidden");
                 return;
@@ -1458,8 +1638,11 @@
             const suhuMaxVal = (rawMax !== undefined && rawMax !== null && rawMax !== "" && !isNaN(Number(rawMax))) ? Number(rawMax) : null;
 
             const ev = evaluasiStatusSuhu(suhu, suhuMinVal, suhuMaxVal);
-            const waktuSekarang = getNowDateTimeLocal();
-            const logId = "log_" + Date.now();
+
+            // Saat mode edit, pertahankan waktu & ID asli laporan!
+            const waktuLaporan = isEditMode ? editingLogOriginal.waktu : getNowDateTimeLocal();
+            const logId = isEditMode ? editingLogOriginal.id : ("log_" + Date.now());
+
             const jenisPendingin = unit.jenis || "Pendingin";
             const catatanLengkap = catatanUser || `${unitDipilih} • ${jenisPendingin}`;
 
@@ -1474,65 +1657,102 @@
                 suhu_min: suhuMinVal,
                 suhu_max: suhuMaxVal,
                 status: ev.status,
-                waktu: waktuSekarang,
+                waktu: waktuLaporan,
+                edited_at: isEditMode ? getNowDateTimeLocal() : undefined,
                 petugas_id: ptg.id || ptgId,
                 petugas: ptg.nama || "",
                 unit_petugas: unitDipilih,
                 catatan: catatanLengkap,
-                foto: fotoTerpilihDataUrl,
-                foto_nama: fotoTerpilihNama || "Foto_Bukti.jpg"
+                foto: fotoTerpilihDataUrl || "",
+                foto_nama: fotoTerpilihDataUrl ? (fotoTerpilihNama || "Foto_Bukti.jpg") : ""
             });
 
-            const unitTerbaru = bersihkanUndefined({
-                ...unit,
-                id: unit.id || unitId,
-                nama: unit.nama || unitDipilih,
+            // Cek apakah update unit suhu_terkini perlu dilakukan (untuk edit: hanya jika laporan ini yang terbaru pada unit tsb)
+            const unitTerdaftar = dataUnits.find(u => u.id === unit.id);
+            let harusUpdateUnitTerkini = Boolean(unitTerdaftar);
+            if (isEditMode && unitTerdaftar) {
+                const adaLogLebihBaru = dataLogs.some(l =>
+                    l.id !== logId &&
+                    l.unit_id === unitTerdaftar.id &&
+                    new Date(l.waktu || 0) > new Date(waktuLaporan || 0)
+                );
+                if (adaLogLebihBaru) harusUpdateUnitTerkini = false;
+            }
+
+            const unitTerbaru = harusUpdateUnitTerkini ? bersihkanUndefined({
+                ...unitTerdaftar,
+                id: unitTerdaftar.id,
+                nama: unitTerdaftar.nama || unitDipilih,
                 jenis: jenisPendingin,
                 suhu_min: suhuMinVal,
                 suhu_max: suhuMaxVal,
                 suhu_terkini: suhu,
-                updated_at: waktuSekarang,
+                updated_at: isEditMode ? (unitTerdaftar.updated_at || waktuLaporan) : waktuLaporan,
                 petugas_terakhir: ptg.nama || ""
-            });
+            }) : null;
 
             btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Mengirim Data...</span>`;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>${isEditMode ? "Menyimpan Perubahan..." : "Mengirim Data..."}</span>`;
 
             try {
                 if (database) {
-                    await Promise.all([
-                        database.ref("pantauan_suhu_pendingin/logs/" + logId).set(logBaru),
-                        database.ref("pantauan_suhu_pendingin/units/" + unitTerbaru.id).set(unitTerbaru)
-                    ]);
+                    const promises = [
+                        database.ref("pantauan_suhu_pendingin/logs/" + logId).set(logBaru)
+                    ];
+                    if (unitTerbaru) {
+                        promises.push(database.ref("pantauan_suhu_pendingin/units/" + unitTerbaru.id).set(unitTerbaru));
+                    }
+                    await Promise.all(promises);
                 }
 
-                // Hindari duplikasi jika listener Firebase .on("value") sudah memasukkan logBaru ke dataLogs
-                if (!dataLogs.some(l => l.id === logBaru.id)) {
+                if (isEditMode) {
+                    const idxExist = dataLogs.findIndex(l => l.id === logId);
+                    if (idxExist !== -1) {
+                        dataLogs[idxExist] = logBaru;
+                    } else {
+                        dataLogs.unshift(logBaru);
+                    }
+                } else if (!dataLogs.some(l => l.id === logBaru.id)) {
                     dataLogs.unshift(logBaru);
                 }
+
                 dataLogs = urutkanDanDedupLogs(dataLogs);
-                Object.assign(unit, unitTerbaru);
+                if (unitTerbaru && unitTerdaftar) {
+                    Object.assign(unitTerdaftar, unitTerbaru);
+                }
                 simpanLokal();
 
-                const ringkasan = `${ptg.nama || ""} • ${unitDipilih} (${jenisPendingin}): ${suhu.toFixed(1)} °C pada ${formatWaktuIndo(waktuSekarang)}.`;
+                const ringkasan = isEditMode
+                    ? `Perubahan disimpan (${ptg.nama || ""} • ${unitDipilih} (${jenisPendingin}): ${suhu.toFixed(1)} °C). Jam pengiriman tetap: ${formatWaktuIndo(waktuLaporan)}.`
+                    : `${ptg.nama || ""} • ${unitDipilih} (${jenisPendingin}): ${suhu.toFixed(1)} °C pada ${formatWaktuIndo(waktuLaporan)}.`;
+
+                if (okTitle) {
+                    okTitle.innerText = isEditMode ? "Perubahan Data Suhu Berhasil Disimpan!" : "Laporan Suhu Berhasil Dikirim!";
+                }
                 okText.innerText = ringkasan;
                 okBox.classList.remove("hidden");
 
+                resetModeEditState();
                 document.getElementById("inp-suhu").value = "";
                 document.getElementById("inp-catatan").value = "";
                 hapusPilihanFoto();
-                riwayatPage = 1;
+                isiSemuaDropdownTerdaftar();
+                if (!isEditMode) riwayatPage = 1;
 
                 if (menuAktif === "diagram-grafik") renderDiagramGrafik();
                 if (menuAktif === "riwayat") renderTabelRiwayat();
 
-                tampilkanNotifTerkirim(ringkasan);
+                tampilkanNotifTerkirim(ringkasan, isEditMode);
             } catch (err) {
                 errText.innerText = "Gagal mengirim ke server: " + err.message;
                 errBox.classList.remove("hidden");
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>SIMPAN &amp; KIRIM DATA SUHU</span>`;
+                if (!editingLogId) {
+                    btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>SIMPAN &amp; KIRIM DATA SUHU</span>`;
+                } else {
+                    btn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>SIMPAN PERUBAHAN DATA</span>`;
+                }
             }
         }
 
@@ -1762,7 +1982,7 @@
             if (filtered.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="6" class="border border-slate-300 text-center py-8 text-slate-400">
+                        <td colspan="7" class="border border-slate-300 text-center py-8 text-slate-400">
                             Belum ada riwayat pencatatan suhu untuk unit ${esc(unitLoginAktif)}.
                         </td>
                     </tr>
@@ -1812,20 +2032,28 @@
 
                 return `
                     <tr class="hover:bg-slate-50 transition-colors">
-                        <td class="border border-slate-300 px-1 sm:px-3 py-2 sm:py-3 text-center font-bold text-slate-600 break-words">${nomor}</td>
-                        <td class="border border-slate-300 px-1 sm:px-3.5 py-2 sm:py-3 font-medium text-slate-700 leading-tight break-words">
+                        <td class="border border-slate-300 px-1 sm:px-2.5 py-2 sm:py-3 text-center font-bold text-slate-600 break-words">${nomor}</td>
+                        <td class="border border-slate-300 px-1 sm:px-3 py-2 sm:py-3 font-medium text-slate-700 leading-tight break-words">
                             <span class="block font-semibold text-slate-800">${esc(waktuSplit.tgl || "-")}</span>
                             <span class="block text-[9px] sm:text-[11px] text-slate-500">${esc(waktuSplit.jam)}</span>
                         </td>
-                        <td class="border border-slate-300 px-1.5 sm:px-3.5 py-2 sm:py-3 font-bold text-slate-800 leading-tight break-words">${esc(item.petugas || "-")}</td>
-                        <td class="border border-slate-300 px-1.5 sm:px-4 py-2 sm:py-3 leading-tight break-words">
+                        <td class="border border-slate-300 px-1.5 sm:px-3 py-2 sm:py-3 font-bold text-slate-800 leading-tight break-words">${esc(item.petugas || "-")}</td>
+                        <td class="border border-slate-300 px-1.5 sm:px-3.5 py-2 sm:py-3 leading-tight break-words">
                             <p class="font-bold text-slate-900">${esc(unitNama)}</p>
                             <p class="text-[9px] sm:text-[11px] font-semibold text-sky-700 mt-0.5">${esc(jenisPendingin)}</p>
                         </td>
-                        <td class="border border-slate-300 px-1 sm:px-3 py-2 sm:py-3 text-center font-black ${suhuCls} leading-tight break-words">
+                        <td class="border border-slate-300 px-1 sm:px-2.5 py-2 sm:py-3 text-center font-black ${suhuCls} leading-tight break-words">
                             ${suhuDisplay}
                         </td>
-                        <td class="border border-slate-300 px-1 sm:px-3 py-2 sm:py-3 text-center">${avatarHtml}</td>
+                        <td class="border border-slate-300 px-1 sm:px-2.5 py-2 sm:py-3 text-center">${avatarHtml}</td>
+                        <td class="border border-slate-300 px-1 sm:px-2.5 py-2 sm:py-3 text-center">
+                            <button type="button" onclick='editRiwayat(${safeJsonAttr(item.id)})'
+                                title="Edit data laporan ini"
+                                class="inline-flex items-center justify-center gap-1 px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 active:scale-[0.97] text-white text-[9px] sm:text-xs font-bold shadow-sm transition-all cursor-pointer">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span>Edit</span>
+                            </button>
+                        </td>
                     </tr>
                 `;
             }).join("");
